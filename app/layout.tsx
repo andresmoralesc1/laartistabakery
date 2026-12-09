@@ -1,23 +1,34 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, Caveat_Brush, Geist, Instrument_Serif } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const caveatBrush = Caveat_Brush({ subsets: ["latin"], weight: "400", variable: "--font-brush", display: "swap" });
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const instrumentSerif = Instrument_Serif({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "La Artista Bakery",
-  description: "Galletas estilo New York de 120g rellenas y torta húmeda Choco Milo",
+  title: "La Artista Bakery · Obrador de Repostería en Cali",
+  description:
+    "Galletas estilo New York de 120g rellenas, torta húmeda Choco Milo y cheesecake artesanal horneados cada mañana en Ciudad Jardín, Cali.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -25,14 +36,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="es"
       className={cn(
-        inter.variable,
-        playfair.variable,
-        caveatBrush.variable,
-        geist.variable,
-        instrumentSerif.variable
+        plusJakarta.variable,
+        fraunces.variable,
+        ibmPlexMono.variable
       )}
     >
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+      <body className="min-h-screen bg-[#F8F5F0] font-sans text-[#1B1613] antialiased">
         {children}
       </body>
     </html>

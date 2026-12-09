@@ -25,7 +25,7 @@ export const BRAND_PRODUCTS: ProductItem[] = [
     "category": "Repostería de Autor & Galletas New York",
     "photos": [
       {
-        "url": "/media/vendors/laartistabakery/cheesecake-artesanal.webp"
+        "url": "/media/vendors/laartistabakery/torta-choco-milo.webp"
       }
     ]
   },
@@ -38,7 +38,7 @@ export const BRAND_PRODUCTS: ProductItem[] = [
     "category": "Repostería de Autor & Galletas New York",
     "photos": [
       {
-        "url": "/media/vendors/laartistabakery/galletas-new-york.webp"
+        "url": "/media/vendors/laartistabakery/cheesecake-artesanal.webp"
       }
     ]
   },
@@ -51,7 +51,7 @@ export const BRAND_PRODUCTS: ProductItem[] = [
     "category": "Repostería de Autor & Galletas New York",
     "photos": [
       {
-        "url": "/media/vendors/laartistabakery/torta-choco-milo.webp"
+        "url": "/media/vendors/laartistabakery/galletas-new-york.webp"
       }
     ]
   }

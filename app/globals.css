@@ -12,58 +12,58 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* El Gato Colectivo warm cream & amber light palette (site default) */
-  --background: 36 30% 98%;
-  --foreground: 30 30% 12%;
+  /* La Artista Bakery — warm alabaster, deep espresso ink & burnt caramel accent */
+  --background: 36 33% 96%;
+  --foreground: 22 18% 9%;
   --card: 0 0% 100%;
-  --card-foreground: 30 30% 12%;
+  --card-foreground: 22 18% 9%;
   --popover: 0 0% 100%;
-  --popover-foreground: 30 30% 12%;
-  --primary: 38 92% 50%;
-  --primary-foreground: 30 30% 10%;
-  --secondary: 30 25% 94%;
-  --secondary-foreground: 30 30% 12%;
-  --muted: 30 20% 94%;
-  --muted-foreground: 30 15% 42%;
-  --accent: 38 92% 50%;
-  --accent-foreground: 30 30% 10%;
+  --popover-foreground: 22 18% 9%;
+  --primary: 20 62% 37%;
+  --primary-foreground: 36 33% 96%;
+  --secondary: 33 22% 91%;
+  --secondary-foreground: 22 18% 9%;
+  --muted: 33 22% 92%;
+  --muted-foreground: 25 11% 38%;
+  --accent: 20 62% 37%;
+  --accent-foreground: 36 33% 96%;
   --destructive: 0 80% 50%;
   --destructive-foreground: 0 0% 100%;
-  --border: 30 20% 88%;
-  --input: 30 20% 88%;
-  --ring: 38 92% 50%;
-  --radius: 0.625rem;
+  --border: 28 16% 86%;
+  --input: 28 16% 86%;
+  --ring: 20 62% 37%;
+  --radius: 0.5rem;
 
   /* Brand warm tones */
   --pink: 6 70% 88%;
-  --cream: 38 60% 94%;
+  --cream: 36 33% 96%;
 }
 
 .dark {
-  /* Deep brown dark fallback */
+  /* Deep espresso dark fallback */
   --background: 22 18% 9%;
   --foreground: 38 30% 88%;
   --card: 22 18% 12%;
   --card-foreground: 38 30% 88%;
   --popover: 22 18% 12%;
   --popover-foreground: 38 30% 88%;
-  --primary: 38 92% 55%;
+  --primary: 24 68% 54%;
   --primary-foreground: 22 18% 9%;
   --secondary: 22 18% 15%;
   --secondary-foreground: 38 30% 88%;
   --muted: 22 18% 15%;
   --muted-foreground: 38 15% 65%;
-  --accent: 38 92% 55%;
+  --accent: 24 68% 54%;
   --accent-foreground: 22 18% 9%;
   --destructive: 0 70% 50%;
   --destructive-foreground: 38 30% 88%;
   --border: 22 15% 20%;
   --input: 22 15% 20%;
-  --ring: 38 92% 55%;
+  --ring: 24 68% 54%;
 }
 
 /* Tailwind v4 tokens. The CSS variables from :root are wrapped in hsl() here
-   so utilities like bg-background resolve to hsl(22 18% 9%) at runtime. */
+   so utilities like bg-background resolve at runtime. */
 @theme inline {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -88,14 +88,10 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
 
-  /* Brand warm tones — pink (sticky note) + cream (warm cards). */
+  /* Brand warm tones */
   --color-pink: hsl(var(--pink));
   --color-cream: hsl(var(--cream));
 
-  /* El Gato Colectivo brand palette — amber is built into Tailwind v4.
-     `text-amber-500`/`bg-amber-500` are used directly in components.
-     ink-50 darkened so it doesn't read as white when used as a card-on-card
-     tint over the dark page. */
   --color-ink-50: #fbfaf8;
   --color-ink-100: #f5f2ed;
   --color-ink-200: #e6e2db;
@@ -105,12 +101,12 @@
   --color-ink-600: #56524c;
   --color-ink-700: #47433e;
   --color-ink-800: #3b3834;
-  --color-ink-900: #1f1d1b;
+  --color-ink-900: #1b1613;
 
   /* Fonts — declared in app/layout.tsx as CSS variables on <html>. */
   --font-sans: var(--font-sans), system-ui, sans-serif;
   --font-display: var(--font-display), Georgia, serif;
-  --font-brush: var(--font-brush), cursive;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -142,8 +138,12 @@
   }
 }
 
-/* Subtle scroll polish */
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+/* Subtle scroll & touch polish */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.75rem;
+  -webkit-tap-highlight-color: rgba(154, 74, 36, 0.14);
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -152,7 +152,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
     transition-duration: 0.01ms !important;
   }
 }
-::selection { background: hsl(38 92% 50% / 0.25); }
+::selection { background: hsl(20 62% 37% / 0.18); }
 
 /* Header elevation once user scrolls past the top. */
 [data-scrolled="true"] {
